@@ -15,30 +15,22 @@ public class cliente {
 
 
             Scanner teclado = new Scanner(System.in);
-            System.out.println("Escribe un numero del 1 al 100");
+            System.out.println("Escriba: Hola + nombre ");
 
             while (true) {
 
-                String intento = teclado.nextLine();
-                mensage.println(intento);
+                String nombre = teclado.nextLine();
+                mensage.println(nombre);
+
                 String respuesta = paquete.readLine();
 
                 if (respuesta == null) {
                     break;
-
-                }else if (respuesta.equals("OK Hasta luego")) {
-                    System.out.println("Servidor: " + respuesta);
+                } else  if (respuesta.equals("OK Hasta luego")) {
                     break;
-
-                }else if (respuesta.equals("MAYOR") || respuesta.equals("MENOR") ){
-                    System.out.println("Servidor: "+ respuesta);
-
-                }else{
-                    System.out.println("Servidor: "+ respuesta);
-                    break;
-
+                } else {
+                    System.out.println("Servidor: "+respuesta);
                 }
-
 
             }
             paquete.close();
