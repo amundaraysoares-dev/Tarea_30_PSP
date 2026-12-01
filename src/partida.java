@@ -34,7 +34,7 @@ public class partida extends Thread {
                 if(jugador == null){
                     break;
                 }else if (nombre == null){
-                    String datos[] = jugador.trim().split("//s+");
+                    String datos[] = jugador.trim().split("\\s+");
                     String saludo = datos[0];
                     if(saludo.toUpperCase().equals("HOLA")){
                         nombre = datos[1];
@@ -86,7 +86,9 @@ public class partida extends Thread {
                 }else if(numero == secreto){
                     String fin ="ACIERTO en " + intentos+ " intentos";
                     mensage.println(fin);
+                    comp.record(nombre,intentos);
                     secreto = aleatorio.nextInt(0, 100);
+
                     intentos = 0;
                 }
 

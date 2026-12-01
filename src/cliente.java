@@ -28,6 +28,9 @@ public class cliente {
                     break;
                 } else  if (respuesta.equals("OK Hasta luego")) {
                     break;
+                }else  if (respuesta.equals("ERR Identifícate con HOLA")) {
+                    System.out.println("Servidor: "+respuesta);
+                    break;
                 } else {
                     System.out.println("Servidor: "+respuesta);
                 }
