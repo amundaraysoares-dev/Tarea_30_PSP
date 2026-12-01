@@ -39,7 +39,7 @@ public class partida extends Thread {
                     if(saludo.toUpperCase().equals("HOLA")){
                         nombre = datos[1];
                         if (!nombre.isEmpty()){
-                            mensage.println("jugador: "+ nombre);
+                            mensage.println("OK Hola, "+ nombre);
 
                         }else {
                             mensage.println("ERR Identifícate con HOLA");
@@ -87,9 +87,7 @@ public class partida extends Thread {
                     String fin ="ACIERTO en " + intentos+ " intentos";
                     mensage.println(fin);
                     comp.record(nombre,intentos);
-                    secreto = aleatorio.nextInt(0, 100);
 
-                    intentos = 0;
                 }
 
             }
