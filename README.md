@@ -1,1 +1,1 @@
-![Captura desde 2026-12-01 09-53-21.png](foto/Captura%20desde%202026-12-01%2009-53-21.png)
+![foto](foto/Captura%20desde%202026-12-01%2009-53-21.png)
