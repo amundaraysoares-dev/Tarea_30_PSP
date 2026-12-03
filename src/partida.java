@@ -21,10 +21,10 @@ public class partida extends Thread {
     public void run(){
         try {
             BufferedReader paquete = new BufferedReader(new InputStreamReader(cliente.getInputStream()));
-            PrintWriter mensage = new PrintWriter(cliente.getOutputStream(), true);
+            PrintWriter mensaje = new PrintWriter(cliente.getOutputStream(), true);
 
             Random aleatorio = new Random();
-            int secreto = aleatorio.nextInt(0,100);
+            int secreto = aleatorio.nextInt(100)+1;
             int intentos = 0;
             String nombre = null;
 
@@ -36,31 +36,31 @@ public class partida extends Thread {
                 }else if (nombre == null){
                     String datos[] = jugador.trim().split("\\s+");
                     String saludo = datos[0];
-                    if(saludo.toUpperCase().equals("HOLA")){
+                    if(saludo.toUpperCase().equals("HOLA") && datos.length > 1 && !datos[1].isEmpty()){
                         nombre = datos[1];
                         if (!nombre.isEmpty()){
-                            mensage.println("OK Hola, "+ nombre);
+                            mensaje.println("OK Hola, "+ nombre);
 
                         }else {
-                            mensage.println("ERR Identifícate con HOLA");
+                            mensaje.println("ERR Identifícate con HOLA");
                         }
 
 
 
 
                     }else {
-                        mensage.println("ERR Identifícate con HOLA");
+                        mensaje.println("ERR Identifícate con HOLA");
                     }
                     continue;
 
                 }
 
                 if (jugador.trim().equalsIgnoreCase("ADIOS")){
-                    mensage.println("OK Hasta luego");
+                    mensaje.println("OK Hasta luego");
                     break;
 
                 }else if (jugador.trim().equalsIgnoreCase("RECORD")) {
-                    mensage.println(comp.getRecord());
+                    mensaje.println(comp.getRecord());
                     continue;
                 }
 
@@ -72,33 +72,38 @@ public class partida extends Thread {
 
 
                 } catch (NumberFormatException  e) {
-                    mensage.println("ERR Comando no válido");
+                    mensaje.println("ERR Comando no válido");
                     continue;
                 }
                 intentos++;
 
                 if(numero < secreto ){
                     String mayor ="MAYOR";
-                    mensage.println(mayor);
+                    mensaje.println(mayor);
                 } else if (numero > secreto) {
                     String menor ="MENOR";
-                    mensage.println(menor);
+                    mensaje.println(menor);
                 }else if(numero == secreto){
                     String fin ="ACIERTO en " + intentos+ " intentos";
-                    mensage.println(fin);
+                    mensaje.println(fin);
                     comp.record(nombre,intentos);
 
                 }
 
             }
 
+
             paquete.close();
-            mensage.close();
+            mensaje.close();
             cliente.close();
 
 
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            System.out.println(" jugador desconectado");
+            try {
+                cliente.close();
+            } catch (Exception ex) {}
+
         }
 
     }

@@ -16,7 +16,7 @@ public class Comprobador {
             return ("OK Todavía no hay récord");
 
         }else {
-            return ("OK Récord: "+num+" "+ nom);
+            return ("OK Récord: "+num+ " intentos "+ " ("+ nom+")");
         }
 
     }
